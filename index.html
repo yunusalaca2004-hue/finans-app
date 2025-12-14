@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finans Takip Uygulaması</title>
+
+<!-- Tema -->
+<link rel="stylesheet" href="style.css">
+
+<!-- Grafik -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+
+</head>
+<body>
+
+<h1>💎 Finans & Yatırım Takip</h1>
+
+<section>
+<h2>💰 Mevcut Para</h2>
+<input type="number" id="balanceInput" placeholder="Toplam paran (TL)">
+<button onclick="setBalance()">Kaydet</button>
+</section>
+
+<section>
+<h2>📅 Takvim</h2>
+<div id="calendar"></div>
+<p id="selectedDate">Gün seçiniz</p>
+</section>
+
+<section>
+<h2>➕ Günlük Harcama</h2>
+<input type="number" id="expenseAmount" placeholder="Harcama (TL)">
+<button onclick="addExpense()">Harcama Ekle</button>
+</section>
+
+<section>
+<h2>📉 Borçlar</h2>
+<input type="text" id="debtName" placeholder="Borç açıklaması">
+<input type="number" id="debtAmount" placeholder="Borç tutarı (TL)">
+<button onclick="addDebt()">Borç Ekle</button>
+<p>Toplam Borç: <span id="totalDebt">0</span> TL</p>
+</section>
+
+<section>
+<h2>🥇 Altın Yatırımı</h2>
+<input type="number" id="goldGram" placeholder="Altın (gram)">
+<input type="number" id="goldPrice" placeholder="Gram fiyat (TL)">
+<button onclick="addGold()">Altın Ekle</button>
+<p>Toplam Altın: <span id="totalGold">0</span> gram</p>
+</section>
+
+<section>
+<h2>⚠️ Aylık Harcama Limiti</h2>
+<input type="number" id="limitInput" placeholder="Aylık limit (TL)">
+<button onclick="setLimit()">Limiti Kaydet</button>
+</section>
+
+<section>
+<h2>📊 Aylık Özet</h2>
+<p>Toplam Harcama: <span id="totalExpense">0</span> TL</p>
+<p>Kalan Para: <span id="remaining">0</span> TL</p>
+</section>
+
+<section>
+<h2>📈 Grafik</h2>
+<canvas id="chart"></canvas>
+</section>
+
+<section>
+<button onclick="exportCSV()">📤 Excel (CSV) Aktar</button>
+<button onclick="exportPDF()">📄 PDF Oluştur</button>
+</section>
+
+<section>
+<h2>💡 Günlük Tasarruf Tavsiyesi</h2>
+<p id="tip"></p>
+</section>
+
+<!-- Scriptler -->
+<script src="script.js"></script>
+
+<!-- Service Worker -->
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>
